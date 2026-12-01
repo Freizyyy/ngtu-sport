@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: #bd0040;
+  --color-brand-dark: #781c33;
+  --color-brand-bright: #f20f38;
+  --color-amber: #ffab00;
+  --color-green: #0f8259;
+  --color-green-bright: #00cc73;
+  --color-blue: #034a7d;
+  --color-blue-bright: #0596d6;
+  --color-paper: #f7fbf5;
+  --font-sans: "Stem", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius-card: 18px;
+}
+
+:root {
+  --bg: #f4f8f2;
+  --surface: #ffffff;
+  --surface-2: #e9f1e6;
+  --ink: #10201d;
+  --muted: #4b5d57;
+  --line: #dbe5d8;
+  --shadow: 0 1px 2px rgba(16, 32, 29, 0.06), 0 8px 24px -16px rgba(16, 32, 29, 0.35);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1416;
+  --surface: #122124;
+  --surface-2: #1b3a41;
+  --ink: #eef5f1;
+  --muted: #9badA6;
+  --line: #23373b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px -20px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.card-shadow {
+  box-shadow: var(--shadow);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+.live-dot {
+  animation: livePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: riseIn 0.35s ease both;
+}
+
+.tri-motif {
+  background-image:
+    linear-gradient(135deg, #bd0040 25%, transparent 25%),
+    linear-gradient(225deg, #0f8259 25%, transparent 25%);
+  background-size: 26px 26px;
+  background-position:
+    0 0,
+    13px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot,
+  .rise {
+    animation: none;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid #bd0040;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* В тёмной теме фирменный красный как цвет текста слишком тёмный — берём осветлённый. */
+:root[data-theme="dark"] .text-brand:not(.keep-brand) {
+  color: #ff9fb3;
+}
+:root[data-theme="dark"] .text-brand-bright {
+  color: #ff8ba0;
+}
